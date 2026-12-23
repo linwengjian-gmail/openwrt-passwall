@@ -301,6 +301,12 @@ jobs:
         run: |
           make download -j"$(nproc)" || make download -j1 V=s
 
+      - name: Patch open-app-filter for Linux 6.18 timer API
+        working-directory: lede
+        run: |
+          make package/feeds/packages/open-app-filter/prepare V=s
+          sed -i 's/del_timer_sync(/timer_delete_sync(/g; s/del_timer(/timer_delete(/g' build_dir/target-*/linux-*/open-app-filter-*/oaf/src/*.c
+
       - name: Build firmware
         working-directory: lede
         run: |
