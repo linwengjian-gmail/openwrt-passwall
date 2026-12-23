@@ -6,7 +6,7 @@ on:
       lede_ref:
         description: "coolsnowwolf/lede commit or branch"
         required: true
-        default: "9f26e6205218dbb353a070b8deddf35ae4075c5c"
+        default: "master"
       passwall_ref:
         description: "Openwrt-Passwall/openwrt-passwall ref"
         required: true
@@ -125,9 +125,13 @@ jobs:
           # together with the sysupgrade image.
           CONFIG_PACKAGE_kmod-scsi-core=y
           CONFIG_PACKAGE_kmod-scsi-generic=y
+          CONFIG_PACKAGE_kmod-usb3=y
+          CONFIG_PACKAGE_kmod-usb-dwc3=y
+          CONFIG_PACKAGE_kmod-usb-dwc3-qcom=y
           CONFIG_PACKAGE_kmod-usb-storage=y
           CONFIG_PACKAGE_kmod-usb-storage-uas=y
           CONFIG_PACKAGE_kmod-usb-storage-extras=y
+          CONFIG_PACKAGE_usbutils=y
           CONFIG_PACKAGE_kmod-fs-ext4=y
           CONFIG_PACKAGE_kmod-fs-vfat=y
           CONFIG_PACKAGE_kmod-fs-exfat=y
@@ -161,7 +165,8 @@ jobs:
           CONFIG_PACKAGE_luci-app-zerotier=y
           CONFIG_PACKAGE_luci-app-adguardhome=y
           CONFIG_PACKAGE_luci-app-appfilter=y
-          CONFIG_PACKAGE_luci-app-tor=y
+          # CONFIG_PACKAGE_luci-app-tor is not set
+          CONFIG_PACKAGE_luci-app-hd-idle=y
           CONFIG_PACKAGE_luci-app-nlbwmon=y
           CONFIG_PACKAGE_luci-app-wol=y
           CONFIG_PACKAGE_luci-app-vlmcsd=y
@@ -201,8 +206,9 @@ jobs:
           CONFIG_PACKAGE_frps=y
           CONFIG_PACKAGE_adguardhome=y
           CONFIG_PACKAGE_appfilter=y
-          CONFIG_PACKAGE_tor=y
-          CONFIG_PACKAGE_tor-hs=y
+          # CONFIG_PACKAGE_tor is not set
+          # CONFIG_PACKAGE_tor-hs is not set
+          CONFIG_PACKAGE_hd-idle=y
           CONFIG_PACKAGE_nlbwmon=y
           CONFIG_PACKAGE_vlmcsd=y
           CONFIG_PACKAGE_transmission-cli=y
