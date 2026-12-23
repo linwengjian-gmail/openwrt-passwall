@@ -93,6 +93,14 @@ jobs:
           cp patches/cjdns/100-python311-gyp.patch lede/feeds/routing/cjdns/patches/
           test -s lede/feeds/routing/cjdns/patches/100-python311-gyp.patch
 
+      - name: Patch open-app-filter Makefile for Linux 6.18 timer API
+        run: |
+          set -eu
+          mk="lede/feeds/packages/net/open-app-filter/Makefile"
+          test -s "$mk"
+          sed -i '/define Build\/Compile/a \\tsed -i "s\/del_timer_sync(\/timer_delete_sync(\/g; s\/del_timer(\/timer_delete(\/g" $(PKG_BUILD_DIR)\/oaf\/src\/*.c' "$mk"
+          grep -n "timer_delete_sync" "$mk"
+
       - name: Install custom R619 3D theme package
         run: |
           mkdir -p lede/package/custom
@@ -300,12 +308,6 @@ jobs:
         working-directory: lede
         run: |
           make download -j"$(nproc)" || make download -j1 V=s
-
-      - name: Patch open-app-filter for Linux 6.18 timer API
-        working-directory: lede
-        run: |
-          make package/feeds/packages/open-app-filter/prepare V=s
-          sed -i 's/del_timer_sync(/timer_delete_sync(/g; s/del_timer(/timer_delete(/g' build_dir/target-*/linux-*/open-app-filter-*/oaf/src/*.c
 
       - name: Build firmware
         working-directory: lede
