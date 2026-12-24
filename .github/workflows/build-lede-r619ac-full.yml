@@ -307,6 +307,11 @@ jobs:
       - name: Download sources
         working-directory: lede
         run: |
+          mkdir -p dl
+          if [ ! -f dl/erofs-utils-1.8.10.tar.gz ]; then
+            curl -fL --retry 3 -o dl/erofs-utils-1.8.10.tar.gz https://github.com/erofs/erofs-utils/archive/refs/tags/v1.8.10.tar.gz
+            echo "05eb4edebe11decce6ecb34e98d2f80c8cd283c2f2967d8ba7efd58418570514  dl/erofs-utils-1.8.10.tar.gz" | sha256sum -c -
+          fi
           make download -j"$(nproc)" || make download -j1 V=s
 
       - name: Build firmware
